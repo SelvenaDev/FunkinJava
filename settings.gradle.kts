@@ -1,0 +1,24 @@
+pluginManagement {
+  repositories {
+    gradlePluginPortal()
+    google()
+    mavenCentral()
+  }
+}
+
+plugins {
+  // Downloads the Java version the build asks for when it is not installed yet.
+  id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+  // Reads project.toml, includes the modules you chose and sets the group and version.
+  id("org.flixelgdx.project") version "0.7.4"
+}
+
+dependencyResolutionManagement {
+  repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+  repositories {
+    mavenCentral()
+    google()
+  }
+}
+
+rootProject.name = "Funkin-Java"
