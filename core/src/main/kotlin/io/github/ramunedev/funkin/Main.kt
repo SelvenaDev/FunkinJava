@@ -11,6 +11,22 @@ import io.github.ramunedev.funkin.funkin.util.debug.FunkinDebugDisplay.DebugDisp
 import io.github.ramunedev.funkin.funkin.save.Save;
 import io.github.ramunedev.funkin.funkin.FunkinMemory;
 import io.github.ramunedev.funkin.funkin.audio.FunkinAudio;
+import org.flixelgdx.FlixelSprite;
 class Main : FlixelState() {
-  
+  private var gameWidth: Int = 1280;
+  private var gameHeight: Int = 720;
+  private var initialState: Class<FlixelState> = io.github.ramunedev.funkin.funkin.InitState;
+  private var zoom: Float = -1f;
+  private var skipSplash: Boolean = true;
+}
+object Platform{
+  val isAndroid: Boolean = try {
+    Class.forName("android.os.Build")
+    true
+  } catch (e: ClassNotFoundException) {
+    false
+  }
+}
+fun main() {
+
 }
