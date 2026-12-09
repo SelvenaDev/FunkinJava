@@ -43,15 +43,14 @@ fullscreen = false
 
 # Optional: your own constants. Each one becomes a constant in Project.Defines,
 # for example demo = false becomes Project.Defines.DEMO.
-# [defines]
-# demo          = false
-# enable_cheats = false
+[defines]
+mod_runtime = false
 
 # Optional: profiles change a few values for one build. Each profile gets a task
 # named after it that starts the game, such as ./gradlew :desktop:dev, or add
 # -Pflixel.profile=dev to any other task.
 # app.mode can only be set in a profile, so a build without one always starts in release mode.
-# [profile.dev]
-# app.mode              = "debug"
-# window.fullscreen     = false
-# defines.enable_cheats = true
+[profile.dev]
+app.title = "Friday Night Funkin' Java Edition (DEV)"
+app.mode = "debug"
+window.fullscreen = false
