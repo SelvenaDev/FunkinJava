@@ -1,8 +1,10 @@
 package io.github.ramunedev.funkin.managers
 
+import io.github.ramunedev.funkin.util.Constants
 import org.flixelgdx.Flixel
-import org.flixelgdx.FlixelManagers
 import org.flixelgdx.input.keyboard.FlixelKey
+import org.flixelgdx.logging.FlixelLogger
+import org.flixelgdx.manager.FlixelManager
 
 // これはマネージャーです。
 
@@ -17,11 +19,22 @@ import org.flixelgdx.input.keyboard.FlixelKey
 // このとてもシンプルな例のマネージャーは、ゲームが大きくなるにつれて、いずれ拡張していきます。
 // 今は `update()` メソッドにフックして、そのフレームで `F11` キーが押されたばかりかどうかを確認するだけです。
 // 押されていれば、そのプラットフォームに合った方法でウィンドウのフルスクリーンモードを切り替えます。
-class FullscreenManager : FlixelManagers.Manager {
+class FullscreenManager : FlixelManager {
+
+  private lateinit var LOG: FlixelLogger
+
+  override fun create() {
+    LOG = Flixel.log.tagged("${Constants.Log.MAIN_TAG}/Fullscreen")
+  }
 
   override fun update(elapsed: Float) {
     if (Flixel.keys.justPressed(FlixelKey.F11)) {
       Flixel.window.toggleFullscreen()
+      LOG.debug("Toggled fullscreen. (Enabled={})", Flixel.window.isFullscreen)
     }
+  }
+
+  override fun getName(): String {
+    return "funkin.fullscreen"
   }
 }

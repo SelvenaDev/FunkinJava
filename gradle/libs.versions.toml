@@ -6,13 +6,13 @@
 # One entry per library family. Change a number here to upgrade the whole family.
 # Example: flixelgdx = "0.7.2"
 [versions]
-flixelgdx = "0.7.4"
+flixelgdx = "0.7.5"
 kotlin-gradle-plugin = "2.3.21"
 desugar_jdk_libs = "2.1.5"
 r8 = "8.13.25"
 teavm-gradle-plugin = "0.13.0"
 gradle = "8.11.0"
-flixelgdx-ktx = "1.0.1"
+flixelgdx-ktx = "1.0.2"
 
 # One entry per library, pointing at a version above.
 # Example: flixelgdx-core = { module = "org.flixelgdx:flixelgdx-core", version.ref = "flixelgdx" }
