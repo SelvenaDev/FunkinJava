@@ -1,6 +1,7 @@
 package io.github.ramunedev.funkin
 
 import io.github.ramunedev.funkin.managers.FullscreenManager
+import io.github.ramunedev.funkin.save.SaveManager
 import io.github.ramunedev.funkin.title.TitleState
 import io.github.ramunedev.funkin.util.Constants
 import org.flixelgdx.Flixel
@@ -55,6 +56,7 @@ class InitState : FlixelState() {
     }
 
     add(FullscreenManager())
+    add(SaveManager)
 
     LOG.info("Added managers.")
   }

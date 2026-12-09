@@ -22,6 +22,7 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 flixelgdx-desktop = { module = "org.flixelgdx:flixelgdx-desktop", version.ref = "flixelgdx" }
 flixelgdx-html5 = { module = "org.flixelgdx:flixelgdx-html5", version.ref = "flixelgdx" }
 flixelgdx-android = { module = "org.flixelgdx:flixelgdx-android", version.ref = "flixelgdx" }
+flixelgdx-json-processor = { module = "org.flixelgdx:flixelgdx-json-processor", version.ref = "flixelgdx" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 r8 = { module = "com.android.tools:r8", version.ref = "r8" }
 teavm-gradle-plugin = { module = "org.teavm:teavm-gradle-plugin", version.ref = "teavm-gradle-plugin" }
@@ -38,7 +39,7 @@ core = ["flixelgdx-core", "flixelgdx-ktx-core"]
 desktop = ["flixelgdx-desktop"]
 html5 = ["flixelgdx-html5"]
 android = ["flixelgdx-android"]
-coreProcessors = []
+coreProcessors = ["flixelgdx-json-processor"]
 desktopProcessors = []
 html5Processors = []
 androidProcessors = []
