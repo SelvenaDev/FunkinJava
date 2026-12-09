@@ -18,7 +18,7 @@ import org.flixelgdx.manager.FlixelManager
  */
 class InitState : FlixelState() {
 
-  private lateinit var LOG: FlixelLogger
+  private val LOG: FlixelLogger = Flixel.log.tagged("${Constants.Log.MAIN_TAG}/Init")
 
   override fun create() {
     super.create()
@@ -27,8 +27,6 @@ class InitState : FlixelState() {
     // Haxe風の `trace()` のログ呼び出しがお好みなら、`SIMPLE` に変更してください。
     Flixel.log.mode = FlixelLogMode.DETAILED
     Flixel.log.tag = Constants.Log.MAIN_TAG
-
-    LOG = Flixel.log.tagged("${Constants.Log.MAIN_TAG}/Init")
 
     LOG.info("------------------------------ FUNKIN' ------------------------------")
     LOG.info("Title: {}", Project.TITLE)
