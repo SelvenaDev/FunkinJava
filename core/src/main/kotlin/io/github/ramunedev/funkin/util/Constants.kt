@@ -11,7 +11,7 @@ object Constants {
   }
 
   object Save {
-    const val PROFILE_BIND: String = "Dummy"
+    const val PROFILE_BIND: String = "Funkin"
     const val DUMMY_PROFILE_BIND: String = "Dummy"
     const val SETTINGS_SLOT: String = "settings"
     const val KEYBINDS_SLOT: String = "keybinds"
