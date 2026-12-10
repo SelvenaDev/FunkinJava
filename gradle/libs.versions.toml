@@ -46,6 +46,3 @@ html5Processors = []
 androidProcessors = []
 androidDesugar = ["desugar_jdk_libs"]
 buildsrc = ["kotlin-gradle-plugin", "r8", "teavm-gradle-plugin", "flixelgdx-html5-plugin", "flixelgdx-packagr-plugin", "gradle"]
-
-[plugins]
-packagr = { id = "org.flixelgdx.packagr", version.ref = "flixelgdx" }
