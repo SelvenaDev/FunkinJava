@@ -1,6 +1,10 @@
 package io.github.ramunedev.funkin
 
+import io.github.ramunedev.funkin.util.Constants
+import org.flixelgdx.Flixel
 import org.flixelgdx.FlixelGame
+import org.flixelgdx.ktx.signal.plusAssign
+import org.flixelgdx.logging.FlixelLogMode
 
 /**
  * The Funkin' game subclass that handles the game loop.
@@ -22,4 +26,23 @@ import org.flixelgdx.FlixelGame
 // たとえば `Flixel.window.title` で現在のビューのタイトルを設定すると、
 // デスクトップPCではウィンドウのタイトル、ブラウザではタブのタイトルになります。
 // 今は気にしなくて大丈夫です。実際のゲームロジックを書く場所である `core` に集中してください。
-class FunkinGame : FlixelGame(Project.config().build(), ::InitState)
+class FunkinGame : FlixelGame(Project.config().build(), ::InitState) {
+
+  init {
+    Flixel.boot.beforeStart {
+      if (!Flixel.runtime.requestSingleInstance("io.github.ramunedev.funkin")) {
+        Flixel.quit()
+      }
+      Flixel.runtime.onSecondLaunch() += {
+        Flixel.warn("Second instance was opened, but it was closed.")
+        Flixel.window.isAbsorbCloseRequests = true
+      }
+    }
+    Flixel.boot.afterStart {
+      // この行はログのスタイルを変更し、ログの出力に、より役立つ詳細情報が含まれるようになります。
+      // Haxe風の `trace()` のログ呼び出しがお好みなら、`SIMPLE` に変更してください。
+      Flixel.log.mode = FlixelLogMode.DETAILED
+      Flixel.log.tag = Constants.Log.MAIN_TAG
+    }
+  }
+}

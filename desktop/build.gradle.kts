@@ -1,9 +1,10 @@
 plugins {
   id("flixelgdx.kotlin-jvm")
+  id("org.flixelgdx.packagr")
   application
 }
 
-val gameFileName = "friday-night-funkin-java-edition"
+val gameFileName = "friday-night-funkin"
 val isMacOs = System.getProperty("os.name", "").lowercase().contains("mac")
 val heapJvmArgs = listOf("-Xms8M", "-Xmx1G")
 // WebGPU and SDL call native code, which Java only allows quietly when native access is enabled.
@@ -71,5 +72,21 @@ distributions {
       val runtimeClasspath = configurations.runtimeClasspath
       exclude { it.file in runtimeClasspath.get().files }
     }
+  }
+}
+
+packagr {
+  mainClass = "${game.packageName}.backend.desktop.DesktopLauncherKt"
+  appName.set("Funkin")
+
+  heapJvmArgs.forEach(::jvmArg)
+  jdkVersion.set(25)
+
+  targets {
+    windowsX64()
+    windowsArm64()
+    macosArm64()
+    linuxX64()
+    linuxArm64()
   }
 }

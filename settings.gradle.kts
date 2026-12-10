@@ -1,4 +1,5 @@
 pluginManagement {
+  includeBuild("../flixelgdx")
   repositories {
     gradlePluginPortal()
     google()
@@ -22,3 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Funkin-Java"
+includeBuild("../flixelgdx")

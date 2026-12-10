@@ -27,6 +27,7 @@ desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref 
 r8 = { module = "com.android.tools:r8", version.ref = "r8" }
 teavm-gradle-plugin = { module = "org.teavm:teavm-gradle-plugin", version.ref = "teavm-gradle-plugin" }
 flixelgdx-html5-plugin = { module = "org.flixelgdx:flixelgdx-html5-plugin", version.ref = "flixelgdx" }
+flixelgdx-packagr-plugin = { module = "org.flixelgdx:flixelgdx-packagr-plugin", version.ref = "flixelgdx" }
 gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
 flixelgdx-ktx-core = { module = "org.flixelgdx:flixelgdx-ktx-core", version.ref = "flixelgdx-ktx" }
 
@@ -44,4 +45,7 @@ desktopProcessors = []
 html5Processors = []
 androidProcessors = []
 androidDesugar = ["desugar_jdk_libs"]
-buildsrc = ["kotlin-gradle-plugin", "r8", "teavm-gradle-plugin", "flixelgdx-html5-plugin", "gradle"]
+buildsrc = ["kotlin-gradle-plugin", "r8", "teavm-gradle-plugin", "flixelgdx-html5-plugin", "flixelgdx-packagr-plugin", "gradle"]
+
+[plugins]
+packagr = { id = "org.flixelgdx.packagr", version.ref = "flixelgdx" }

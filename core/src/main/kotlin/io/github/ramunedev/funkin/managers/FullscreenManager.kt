@@ -1,6 +1,5 @@
 package io.github.ramunedev.funkin.managers
 
-import io.github.ramunedev.funkin.util.Constants
 import org.flixelgdx.Flixel
 import org.flixelgdx.input.keyboard.FlixelKey
 import org.flixelgdx.logging.FlixelLogger
@@ -21,11 +20,7 @@ import org.flixelgdx.manager.FlixelManager
 // 押されていれば、そのプラットフォームに合った方法でウィンドウのフルスクリーンモードを切り替えます。
 class FullscreenManager : FlixelManager {
 
-  private lateinit var LOG: FlixelLogger
-
-  override fun create() {
-    LOG = Flixel.log.tagged("${Constants.Log.MAIN_TAG}/Fullscreen")
-  }
+  private val LOG: FlixelLogger = Flixel.log.child("Fullscreen")
 
   override fun update(elapsed: Float) {
     if (Flixel.keys.justPressed(FlixelKey.F11)) {

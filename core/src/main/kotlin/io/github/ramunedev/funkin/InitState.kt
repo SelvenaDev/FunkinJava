@@ -3,10 +3,8 @@ package io.github.ramunedev.funkin
 import io.github.ramunedev.funkin.managers.FullscreenManager
 import io.github.ramunedev.funkin.save.SaveManager
 import io.github.ramunedev.funkin.title.TitleState
-import io.github.ramunedev.funkin.util.Constants
 import org.flixelgdx.Flixel
 import org.flixelgdx.FlixelState
-import org.flixelgdx.logging.FlixelLogMode
 import org.flixelgdx.logging.FlixelLogger
 import org.flixelgdx.manager.FlixelManager
 
@@ -18,15 +16,10 @@ import org.flixelgdx.manager.FlixelManager
  */
 class InitState : FlixelState() {
 
-  private val LOG: FlixelLogger = Flixel.log.tagged("${Constants.Log.MAIN_TAG}/Init")
+  private val LOG: FlixelLogger = Flixel.log.child("Init")
 
   override fun create() {
     super.create()
-
-    // この行はログのスタイルを変更し、ログの出力に、より役立つ詳細情報が含まれるようになります。
-    // Haxe風の `trace()` のログ呼び出しがお好みなら、`SIMPLE` に変更してください。
-    Flixel.log.mode = FlixelLogMode.DETAILED
-    Flixel.log.tag = Constants.Log.MAIN_TAG
 
     LOG.info("------------------------------ FUNKIN' ------------------------------")
     LOG.info("Title: {}", Project.TITLE)
@@ -34,17 +27,26 @@ class InitState : FlixelState() {
     LOG.info("Version: {}", Project.VERSION)
     LOG.info("Build: {}", Project.BUILD)
     LOG.info("Platform: {}", Flixel.host.platform)
-    LOG.info("Environment: {}", Flixel.host.environment)
-    LOG.info("Runtime Mode: {}", Flixel.runtime.mode)
+    LOG.info("Environment: {}", Flixel.runtime.environment)
+    LOG.info("Mode: {}", Flixel.runtime.mode)
+    LOG.info("Runtime Kind: {}", Flixel.runtime.kind)
     LOG.info("Profile: {}", if (Project.PROFILE == "") "(Released Build)" else Project.PROFILE)
     LOG.info("Design Size: {}x{}", Project.WIDTH, Project.HEIGHT)
     LOG.info("Framerate: {}", Project.FRAMERATE)
     LOG.info("Vsync: {}", Project.VSYNC)
+    LOG.info("Java Version: {}", Flixel.runtime.javaVersion)
+    LOG.info("Java Vendor: {}", Flixel.runtime.javaVendor)
+    LOG.info("Assertions Enabled?: {}", Flixel.runtime.isAssertionsEnabled)
 
     loadManagers()
 
     LOG.info("Initial startup successful. Entering title screen...")
     Flixel.switchState(::TitleState)
+
+    LOG.info(Flixel.runtime.startTimeMillis)
+    Flixel.debug.watches.addBoolean("Fullscreen") { Flixel.window.isFullscreen }
+//    Flixel.debug.watches.addLong("Start Time") { Flixel.runtime.startTimeMillis / 1000L }
+    Flixel.debug.watches.addLong("Uptime") { Flixel.runtime.uptimeMillis / 1000L }
   }
 
   private fun loadManagers() {

@@ -99,6 +99,10 @@ object SaveManager : FlixelManager {
   }
 
   private fun cleanDummySlot(bind: FlixelSave) {
+    val isDummy = Project.Defines.DUMMY_PROFILE
+    if (!isDummy) {
+      return
+    }
     if (bind.status != FlixelSaveStatus.EMPTY) {
       LOG.warn("Previous dummy profile for slot '{}' wasn't cleared properly. Cleaning slot...", bind.slot)
       settingsSave.erase()

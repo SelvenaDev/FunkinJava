@@ -5,7 +5,7 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:hardwareAccelerated="true"
-        android:label="Friday Night Funkin&apos; Java Edition">
+        android:label="Friday Night Funkin&apos;">
 
         <activity
             android:name="io.github.ramunedev.funkin.backend.android.AndroidLauncher"
