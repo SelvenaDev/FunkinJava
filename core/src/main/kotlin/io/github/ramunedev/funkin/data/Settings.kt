@@ -5,6 +5,7 @@ import io.github.ramunedev.funkin.util.Constants.Managers
 import io.github.ramunedev.funkin.util.Constants.Save
 import org.flixelgdx.Flixel
 import org.flixelgdx.json.FlixelJson
+import org.flixelgdx.json.FlixelJsonValue
 import org.flixelgdx.json.FlixelJsonWriter
 import org.flixelgdx.manager.FlixelManager
 import org.flixelgdx.save.FlixelSave
@@ -38,14 +39,45 @@ object Settings : FlixelManager {
     return Managers.SETTINGS_ORDER
   }
 
-  fun set(id: String, value: Any) {
+  fun set(id: String, value: Double) {
+    val json = toJson()
+    if (!json.has(id)) {
+      LOG.warn("Setting '{}' was not found, ignoring.", id)
+    }
+    json.set(id, value)
+    data = SettingsDataJsonSerializer.fromJson(json)
+  }
+
+  fun set(id: String, value: String?) {
+    val json = toJson()
+    if (!json.has(id)) {
+      LOG.warn("Setting '{}' was not found, ignoring.", id)
+    }
+    json.set(id, value)
+    data = SettingsDataJsonSerializer.fromJson(json)
+  }
+
+  fun set(id: String, value: Boolean) {
+    val json = toJson()
+    if (!json.has(id)) {
+      LOG.warn("Setting '{}' was not found, ignoring.", id)
+    }
+    json.set(id, value)
+    data = SettingsDataJsonSerializer.fromJson(json)
+  }
+
+  fun set(id: String, value: FlixelJsonValue) {
+    val json = toJson()
+    if (!json.has(id)) {
+      LOG.warn("Setting '{}' was not found, ignoring.", id)
+    }
+    json.set(id, value)
+    data = SettingsDataJsonSerializer.fromJson(json)
+  }
+
+  private fun toJson(): FlixelJsonValue {
     val string = SettingsDataJsonSerializer.toJson(data)
     val json = FlixelJson.parse(string)
-    if (!json.has(id)) {
-      LOG.warn("Setting '{}' was not found, ignoring.", value)
-    }
-    val writer = FlixelJsonWriter()
-    // TODO: I'm going to add setters to my framework to change FlixelJsonValues
-    // to make this much easier.
+    return json
   }
 }

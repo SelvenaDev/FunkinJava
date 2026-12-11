@@ -29,10 +29,7 @@ object SaveManager : FlixelManager {
   }
 
   override fun onSuspended() {
-    val isDummy = Project.Defines.DUMMY_PROFILE
-    if (!isDummy) {
-      save()
-    }
+    save()
   }
 
   override fun destroy() {

@@ -3,17 +3,12 @@ package io.github.ramunedev.funkin.startup
 import io.github.ramunedev.funkin.FunkinGame
 import io.github.ramunedev.funkin.Project
 import io.github.ramunedev.funkin.data.Settings
-import io.github.ramunedev.funkin.managers.FullscreenManager
-import io.github.ramunedev.funkin.save.SaveManager
+import io.github.ramunedev.funkin.debug.registerDebugPanels
 import io.github.ramunedev.funkin.title.TitleState
 import io.github.ramunedev.funkin.util.Constants.Fonts
 import org.flixelgdx.Flixel
 import org.flixelgdx.FlixelState
-import org.flixelgdx.ktx.debug.FlixelDebugDock
 import org.flixelgdx.ktx.debug.debugOnly
-import org.flixelgdx.ktx.debug.label
-import org.flixelgdx.ktx.debug.panel
-import org.flixelgdx.ktx.debug.textBox
 import org.flixelgdx.logging.FlixelLogger
 import org.flixelgdx.manager.FlixelManager
 import org.flixelgdx.text.FlixelFontRegistry
@@ -33,6 +28,8 @@ class InitState : FlixelState() {
 
   override fun create() {
     super.create()
+
+    Flixel.autoPause = false
 
     LOG.info("------------------------------ FUNKIN' ------------------------------")
     LOG.info("Title: {}", Project.TITLE)
@@ -54,6 +51,10 @@ class InitState : FlixelState() {
     registerDefaultFont()
     applyDebugTooling()
 
+    debugOnly {
+      watches.addBoolean("Auto Pause") { Settings.data.auto_pause }
+    }
+
     LOG.info("Initial startup successful.")
     Flixel.switchState(::TitleState)
   }
@@ -67,13 +68,7 @@ class InitState : FlixelState() {
     LOG.debug("Registered built-in font.")
   }
 
-  private fun applyDebugTooling() = debugOnly {
-    panels.panel("funkin.settings", "Settings", dock = FlixelDebugDock.CENTER) {
-      label("Manipulate Funkin's settings while the game runs. Use this instead of the Save panel!")
-      val idTextbox = textBox("auto_pause")
-      textBox("value", clearOnSubmit = true) { value ->
-        Settings.set(idTextbox.text.toString(), value.toString())
-      }
-    }
+  private fun applyDebugTooling() {
+    registerDebugPanels()
   }
 }
