@@ -1,4 +1,4 @@
-package io.github.ramunedev.funkin.save
+package io.github.ramunedev.funkin.data
 
 import org.flixelgdx.collections.FlixelMap
 import org.flixelgdx.debug.FlixelDebugTrackerEntry

@@ -1,18 +1,31 @@
-package io.github.ramunedev.funkin
+package io.github.ramunedev.funkin.startup
 
+import io.github.ramunedev.funkin.FunkinGame
+import io.github.ramunedev.funkin.Project
+import io.github.ramunedev.funkin.data.Settings
 import io.github.ramunedev.funkin.managers.FullscreenManager
 import io.github.ramunedev.funkin.save.SaveManager
 import io.github.ramunedev.funkin.title.TitleState
+import io.github.ramunedev.funkin.util.Constants.Fonts
 import org.flixelgdx.Flixel
 import org.flixelgdx.FlixelState
+import org.flixelgdx.ktx.debug.FlixelDebugDock
+import org.flixelgdx.ktx.debug.debugOnly
+import org.flixelgdx.ktx.debug.label
+import org.flixelgdx.ktx.debug.panel
+import org.flixelgdx.ktx.debug.textBox
 import org.flixelgdx.logging.FlixelLogger
 import org.flixelgdx.manager.FlixelManager
+import org.flixelgdx.text.FlixelFontRegistry
 
 /**
  * This is the initial state the game starts in.
  *
  * In this setup, anything such as framework configurations, profile checking, etc., are all
  * done here. The real gameplay happens in the other states.
+ *
+ * If you want to register a [FlixelManager], don't do it here; instead, do it in [FunkinGame]
+ * inside of the boot callback that registers them all.
  */
 class InitState : FlixelState() {
 
@@ -38,26 +51,29 @@ class InitState : FlixelState() {
     LOG.info("Java Vendor: {}", Flixel.runtime.javaVendor)
     LOG.info("Assertions Enabled?: {}", Flixel.runtime.isAssertionsEnabled)
 
-    loadManagers()
+    registerDefaultFont()
+    applyDebugTooling()
 
-    LOG.info("Initial startup successful. Entering title screen...")
+    LOG.info("Initial startup successful.")
     Flixel.switchState(::TitleState)
-
-    LOG.info(Flixel.runtime.startTimeMillis)
-    Flixel.debug.watches.addBoolean("Fullscreen") { Flixel.window.isFullscreen }
-//    Flixel.debug.watches.addLong("Start Time") { Flixel.runtime.startTimeMillis / 1000L }
-    Flixel.debug.watches.addLong("Uptime") { Flixel.runtime.uptimeMillis / 1000L }
   }
 
-  private fun loadManagers() {
-    fun add(manager: FlixelManager) {
-      Flixel.managers.add(manager)
-      LOG.debug("Added manager '{}'.", manager.name)
+  private fun registerDefaultFont() {
+    val vcrFont = Flixel.files.internal("fonts/vcr.ttf")
+    if (!vcrFont.exists()) {
+      throw RuntimeException("The built-in VCR font is required to boot, did you remove it?")
     }
+    FlixelFontRegistry.register(Fonts.VCR, vcrFont)
+    LOG.debug("Registered built-in font.")
+  }
 
-    add(FullscreenManager())
-    add(SaveManager)
-
-    LOG.info("Added managers.")
+  private fun applyDebugTooling() = debugOnly {
+    panels.panel("funkin.settings", "Settings", dock = FlixelDebugDock.CENTER) {
+      label("Manipulate Funkin's settings while the game runs. Use this instead of the Save panel!")
+      val idTextbox = textBox("auto_pause")
+      textBox("value", clearOnSubmit = true) { value ->
+        Settings.set(idTextbox.text.toString(), value.toString())
+      }
+    }
   }
 }
